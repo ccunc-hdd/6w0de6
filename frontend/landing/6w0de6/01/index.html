@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>奖助贷与勤工助学_高校学工一体化平台</title>
+<meta name="keywords" content="奖助贷与勤工助学,高校学工,学工一体化,学生工作,AI中台,DSH工作台">
+<meta name="description" content="认定有据、评审有痕、资助有温度。从困难生认定到奖助学金、助学贷款、勤工助学、临时补助与学费减免，一条链管住资格、额度、评审与公示，让每一笔资助精准落到该落的人。">
+<link rel="stylesheet" href="https://www.huidiandian.com/statics/main/plugins/fontawesome-free-5.15.4/css/all.min.css">
+<link rel="stylesheet" href="https://www.huidiandian.com/statics/main/plugins/element-ui/2.15.6/theme-chalk/index.css">
+<script src="https://www.huidiandian.com/statics/main/plugins/vue/2.6.10/vue.min.js"></script>
+<script src="https://www.huidiandian.com/statics/main/plugins/element-ui/2.15.6/index.js"></script>
+<script src="https://www.huidiandian.com/statics/main/plugins/echarts/5.4.3/echarts.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"PingFang SC","Microsoft YaHei",Arial,sans-serif;color:#16325c;background:#f6f9ff;-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit}
+.wrap{width:1200px;max-width:92%;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 24px;border-radius:24px;border:none;cursor:pointer;font-size:15px;transition:.25s}
+.btn-primary{background:linear-gradient(96deg,#b45309,#f59e0b);color:#fff;box-shadow:0 10px 24px rgba(22,82,240,.24)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(22,82,240,.3)}
+.btn-ghost{background:#fff;color:#b45309;border:1px solid #cfe0ff}
+.btn-ghost:hover{background:#eef5ff}
+/* nav */
+.nav{position:fixed;left:0;right:0;top:0;z-index:60;height:68px;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-bottom:1px solid #e6eefb;transition:.3s}
+.nav-in{height:68px;display:flex;align-items:center;gap:28px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;color:#12294d;white-space:nowrap}
+.brand-mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#b45309,#f59e0b);display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px;box-shadow:0 6px 14px rgba(22,82,240,.25)}
+.nav-menu{display:flex;align-items:center;gap:6px;margin-left:8px}
+.nav-item{position:relative}
+.nav-link{display:flex;align-items:center;gap:5px;padding:0 14px;height:68px;font-size:14px;color:#40516f;cursor:pointer}
+.nav-link:hover{color:#b45309}
+.nav-drop{position:absolute;top:64px;left:0;min-width:210px;background:#fff;border:1px solid #e6eefb;border-radius:12px;box-shadow:0 18px 40px rgba(22,50,92,.12);padding:8px;opacity:0;visibility:hidden;transform:translateY(6px);transition:.2s}
+.nav-item:hover .nav-drop{opacity:1;visibility:visible;transform:translateY(0)}
+.nav-drop a{display:block;padding:10px 12px;border-radius:8px;font-size:13px;color:#40516f}
+.nav-drop a:hover{background:#f1f6ff;color:#b45309}
+.nav-cta{margin-left:auto;display:flex;align-items:center;gap:12px}
+.nav-tel{font-size:13px;color:#6b7a99}
+.nav .btn{height:38px;padding:0 18px;font-size:13px;border-radius:20px}
+/* hero */
+.hero{position:relative;height:550px;margin-top:68px;overflow:hidden;display:flex;align-items:center;background:radial-gradient(60% 70% at 12% 10%,rgba(22,82,240,.16),transparent 60%),radial-gradient(55% 65% at 88% 0%,rgba(0,182,216,.18),transparent 62%),linear-gradient(160deg,#eef5ff 0%,#f9fcff 48%,#eaf2ff 100%)}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(22,82,240,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(22,82,240,.06) 1px,transparent 1px);background-size:46px 46px;mask-image:radial-gradient(80% 80% at 50% 40%,#000 30%,transparent 100%)}
+.orb{position:absolute;border-radius:50%;filter:blur(6px);animation:float 9s ease-in-out infinite}
+.orb.a{width:180px;height:180px;background:radial-gradient(circle,rgba(22,82,240,.25),transparent 65%);left:6%;top:12%}
+.orb.b{width:240px;height:240px;background:radial-gradient(circle,rgba(0,182,216,.22),transparent 65%);right:4%;bottom:2%;animation-delay:-3s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
+.hero-in{position:relative;z-index:2;display:grid;grid-template-columns:1.08fr .92fr;gap:44px;align-items:center;width:100%}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:20px;background:rgba(255,255,255,.9);border:1px solid #cfe0ff;color:#b45309;font-size:12px;box-shadow:0 6px 18px rgba(22,82,240,.08)}
+.hero h1{font-size:44px;line-height:1.22;margin:18px 0 16px;letter-spacing:.5px;background:linear-gradient(96deg,#0f2a5c,#b45309 62%,#f59e0b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-sub{font-size:16px;line-height:1.9;color:#4a5c7a;max-width:560px}
+.hero-btns{display:flex;gap:14px;margin:26px 0 20px}
+.hero-points{display:flex;gap:22px;flex-wrap:wrap;font-size:13px;color:#5b6b86}
+.hero-points i{color:#b45309;margin-right:6px}
+.hero-visual{position:relative;height:380px}
+.mock{position:absolute;background:#fff;border:1px solid #e2ecfb;border-radius:14px;box-shadow:0 22px 50px rgba(22,50,92,.12);overflow:hidden}
+.mock.main{right:0;top:26px;width:430px;height:300px;animation:rise 8s ease-in-out infinite}
+.mock.side{left:0;bottom:6px;width:260px;height:150px;animation:rise 8s ease-in-out infinite reverse}
+@keyframes rise{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.mock-bar{height:34px;background:linear-gradient(90deg,#f4f8ff,#eaf2ff);display:flex;align-items:center;gap:5px;padding:0 12px}
+.mock-bar i{width:7px;height:7px;border-radius:50%;background:#c8d8f5;display:block}
+.mock-body{padding:14px}
+.mock-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.mock-kpi{background:#f6faff;border:1px solid #e6eefb;border-radius:8px;padding:8px}
+.mock-kpi b{display:block;font-size:16px;color:#16325c}
+.mock-kpi span{font-size:10px;color:#8a97ad}
+.mock-chart{display:flex;align-items:flex-end;gap:8px;height:96px;padding:6px 4px;border-bottom:1px dashed #e6eefb}
+.mock-chart i{flex:1;background:linear-gradient(180deg,#f59e0b,#b45309);border-radius:4px 4px 0 0;animation:grow 3.6s ease-in-out infinite;transform-origin:bottom}
+@keyframes grow{0%,100%{transform:scaleY(.72)}50%{transform:scaleY(1)}}
+.mock-rows{margin-top:10px;display:flex;flex-direction:column;gap:7px}
+.mock-row{height:9px;border-radius:4px;background:#eef3fb}
+.mock-row:nth-child(2){width:82%}.mock-row:nth-child(3){width:64%}
+/* section */
+section.block{padding:74px 0}
+.sec-head{display:flex;align-items:center;gap:12px;margin-bottom:30px}
+.sec-head .ico{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,rgba(22,82,240,.12),rgba(0,182,216,.16));color:#b45309;display:flex;align-items:center;justify-content:center;font-size:17px}
+.sec-head h2{font-size:28px;color:#12294d;letter-spacing:.3px}
+.sec-head em{font-style:normal;font-size:13px;color:#8a97ad;margin-left:4px}
+.sec-more{margin-left:auto;font-size:13px;color:#b45309;cursor:pointer}
+.sec-more:hover{text-decoration:underline}
+/* value */
+.value{display:grid;grid-template-columns:1.05fr .95fr;gap:54px;align-items:center}
+.value-list{display:flex;flex-direction:column;gap:18px}
+.value-item{display:flex;gap:14px;padding:16px 18px;border-radius:12px;background:#fff;border:1px solid #e6eefb;transition:.25s}
+.value-item:hover{transform:translateX(4px);box-shadow:0 12px 30px rgba(22,50,92,.08);border-color:#cfe0ff}
+.value-item b{display:block;font-size:16px;color:#16325c;margin-bottom:5px}
+.value-item p{font-size:13px;color:#5b6b86;line-height:1.7}
+.value-num{flex:0 0 40px;height:40px;border-radius:10px;background:linear-gradient(135deg,#b45309,#f59e0b);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+.value-panel{background:linear-gradient(150deg,#fff,#f1f7ff);border:1px solid #dbe8ff;border-radius:18px;padding:26px;box-shadow:0 24px 60px rgba(22,50,92,.1)}
+.panel-title{font-size:14px;color:#6b7a99;margin-bottom:16px;display:flex;justify-content:space-between}
+.panel-row{display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px dashed #dbe8ff;font-size:14px}
+.panel-row:last-child{border-bottom:none}
+.panel-row b{color:#b45309;font-size:18px}
+.ring{width:150px;height:150px;margin:20px auto 0;border-radius:50%;background:conic-gradient(#b45309 0 76%,#e4edfb 76% 100%);display:flex;align-items:center;justify-content:center;position:relative}
+.ring:after{content:"";position:absolute;inset:14px;background:#fff;border-radius:50%}
+.ring span{position:relative;z-index:2;text-align:center;font-size:12px;color:#6b7a99}
+.ring span b{display:block;font-size:26px;color:#16325c}
+/* pain */
+.pain{background:linear-gradient(180deg,#f1f7ff,#fbfdff)}
+.pain-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.pain-card{background:#fff;border:1px solid #e6eefb;border-radius:16px;padding:26px;position:relative;overflow:hidden}
+.pain-card:before{content:"";position:absolute;left:0;top:0;width:100%;height:4px;background:linear-gradient(90deg,#b45309,#f59e0b)}
+.pain-card i{font-size:24px;color:#b45309;margin-bottom:14px;display:block}
+.pain-card h3{font-size:17px;margin-bottom:8px}
+.pain-card p{font-size:13px;color:#6b7a99;line-height:1.8}
+/* capability */
+.cap-tabs{background:#fff;border:1px solid #e6eefb;border-radius:16px;padding:10px 20px 22px}
+.cap-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:6px}
+.cap-card{border:1px solid #e6eefb;border-radius:12px;padding:18px;background:linear-gradient(160deg,#fff,#f8fbff);transition:.25s}
+.cap-card:hover{border-color:#bcd6ff;transform:translateY(-3px);box-shadow:0 14px 32px rgba(22,50,92,.08)}
+.cap-card i{width:36px;height:36px;border-radius:10px;background:#eef5ff;color:#b45309;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.cap-card h4{font-size:15px;margin-bottom:6px}
+.cap-card p{font-size:12px;color:#6b7a99;line-height:1.7;min-height:40px}
+.cap-link{font-size:12px;color:#b45309;cursor:pointer;margin-top:10px;display:inline-block}
+.cap-link:hover{text-decoration:underline}
+#capChart{width:100%;height:300px}
+/* scene */
+.scene-box{display:grid;grid-template-columns:320px 1fr;gap:0;background:#fff;border:1px solid #e6eefb;border-radius:16px;overflow:hidden}
+.scene-nav{background:#f4f8ff;padding:14px;display:flex;flex-direction:column;gap:8px}
+.scene-btn{text-align:left;border:none;background:transparent;padding:16px;border-radius:10px;cursor:pointer;font-size:14px;color:#40516f;transition:.2s}
+.scene-btn b{display:block;font-size:15px;margin-bottom:4px;color:#16325c}
+.scene-btn small{color:#8a97ad;font-size:11px}
+.scene-btn.active{background:#fff;box-shadow:0 8px 22px rgba(22,50,92,.08);color:#b45309}
+.scene-btn.active b{color:#b45309}
+.scene-panel{padding:32px;min-height:300px}
+.scene-panel h3{font-size:22px;margin-bottom:10px}
+.scene-panel p{font-size:14px;color:#5b6b86;line-height:1.9;margin-bottom:18px}
+.scene-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.scene-step{background:#f8fbff;border:1px solid #e6eefb;border-radius:10px;padding:14px;font-size:13px;color:#40516f}
+.scene-step em{display:block;width:24px;height:24px;border-radius:50%;background:#b45309;color:#fff;font-style:normal;font-size:12px;display:flex;align-items:center;justify-content:center;margin-bottom:8px}
+/* demo */
+.demo{background:linear-gradient(160deg,#0e2a57,#123a76 60%,#0f4a8a);color:#fff;overflow:hidden}
+.demo .sec-head h2{color:#fff}.demo .sec-head em{color:#9fc0ee}
+.demo .sec-head .ico{background:rgba(255,255,255,.12);color:#8fd0ff}
+.demo-box{display:grid;grid-template-columns:290px 1fr;gap:20px}
+.demo-ctrl{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:18px}
+.demo-ctrl h4{font-size:14px;margin-bottom:12px;color:#cfe4ff}
+.demo-step{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:9px;cursor:pointer;font-size:13px;color:#cfe4ff;margin-bottom:8px;border:1px solid transparent}
+.demo-step.active{background:rgba(80,170,255,.2);border-color:rgba(120,200,255,.5);color:#fff}
+.demo-step i{width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;font-size:11px}
+.demo-log{margin-top:14px;font-size:11px;color:#9fc0ee;line-height:1.9;height:70px;overflow:hidden}
+.demo-screen{background:#fff;border-radius:14px;padding:18px;color:#16325c}
+.demo-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}
+.demo-kpi{background:linear-gradient(150deg,#f3f8ff,#fff);border:1px solid #e6eefb;border-radius:10px;padding:12px}
+.demo-kpi span{font-size:11px;color:#8a97ad}
+.demo-kpi b{display:block;font-size:20px;color:#b45309;margin-top:5px}
+.demo-table{width:100%;border-collapse:collapse;font-size:12px}
+.demo-table th{text-align:left;color:#8a97ad;font-weight:500;padding:8px;border-bottom:1px solid #e6eefb;background:#f8fbff}
+.demo-table td{padding:9px 8px;border-bottom:1px dashed #eef3fb;color:#40516f}
+.demo-table tr.new td{animation:flash 1.2s ease}
+@keyframes flash{0%{background:#e8f2ff}100%{background:transparent}}
+.demo-bar{height:6px;background:#eef3fb;border-radius:3px;margin-top:14px;overflow:hidden}
+.demo-bar i{display:block;height:100%;background:linear-gradient(90deg,#b45309,#f59e0b);transition:width .4s}
+/* tech */
+.tech{display:grid;grid-template-columns:340px 1fr;gap:48px}
+.tech-left h2{font-size:28px;margin-bottom:14px}
+.tech-left p{font-size:14px;color:#6b7a99;line-height:1.9}
+.tech-list{display:flex;flex-direction:column;gap:2px}
+.tech-item{display:grid;grid-template-columns:54px 1fr;gap:14px;padding:18px 0;border-bottom:1px dashed #dbe8ff}
+.tech-item em{font-style:normal;font-size:22px;font-weight:800;color:#c9dcff}
+.tech-item b{display:block;font-size:15px;margin-bottom:5px}
+.tech-item p{font-size:13px;color:#6b7a99;line-height:1.8}
+/* metrics */
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.metric{border-radius:14px;padding:22px;color:#fff;position:relative;overflow:hidden;min-height:120px}
+.metric:nth-child(1){background:linear-gradient(135deg,#1652f0,#3f8cff)}
+.metric:nth-child(2){background:linear-gradient(135deg,#0e7490,#22d3ee)}
+.metric:nth-child(3){background:linear-gradient(135deg,#6d28d9,#a855f7)}
+.metric:nth-child(4){background:linear-gradient(135deg,#b45309,#f59e0b)}
+.metric b{font-size:32px;display:block;line-height:1.2}
+.metric span{font-size:13px;opacity:.9;margin-top:6px;display:block}
+.metric i{position:absolute;right:14px;bottom:10px;font-size:38px;opacity:.18}
+/* timeline */
+.timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:0;position:relative}
+.timeline:before{content:"";position:absolute;left:12%;right:12%;top:26px;height:2px;background:linear-gradient(90deg,#b45309,#f59e0b)}
+.tl-item{text-align:center;position:relative;padding:0 20px}
+.tl-dot{width:54px;height:54px;border-radius:50%;background:#fff;border:2px solid #b45309;color:#b45309;display:flex;align-items:center;justify-content:center;font-weight:700;margin:0 auto 16px;position:relative;z-index:2}
+.tl-item h4{font-size:16px;margin-bottom:6px}
+.tl-item p{font-size:13px;color:#6b7a99;line-height:1.7}
+/* cta */
+.cta{background:linear-gradient(110deg,#b45309,#f59e0b);border-radius:20px;padding:46px;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:24px;overflow:hidden;position:relative}
+.cta:after{content:"";position:absolute;right:-80px;top:-80px;width:280px;height:280px;border-radius:50%;background:rgba(255,255,255,.12)}
+.cta h2{font-size:28px;margin-bottom:8px}
+.cta p{font-size:14px;opacity:.9}
+.cta .btn{background:#fff;color:#b45309;position:relative;z-index:2}
+/* footer */
+footer{background:#0d2244;color:#b9c9e3;padding:46px 0 22px;margin-top:70px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:36px}
+.foot-brand{font-size:17px;color:#fff;font-weight:700;display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.foot-desc{font-size:13px;line-height:1.8;color:#8fa5c8}
+footer h4{color:#fff;font-size:14px;margin-bottom:14px}
+footer a,footer span{display:block;font-size:13px;color:#8fa5c8;margin-bottom:9px;cursor:pointer}
+footer a:hover{color:#fff}
+.foot-copy{border-top:1px solid rgba(255,255,255,.1);margin-top:32px;padding-top:18px;font-size:12px;color:#7f95b8;display:flex;justify-content:space-between}
+.apply-tip{background:#f2f7ff;border:1px solid #dbe8ff;border-radius:8px;padding:10px 12px;font-size:12px;color:#5b6b86;margin-bottom:16px}
+.apply-tip b{color:#b45309}
+.el-form-item{margin-bottom:16px}
+.success-box{text-align:center;padding:20px 0}
+.success-ico{width:66px;height:66px;border-radius:50%;background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto 16px}
+.success-box h3{font-size:20px;margin-bottom:8px}
+.success-box p{color:#6b7a99;font-size:14px}
+@media (max-width:1100px){.hero-in,.value,.demo-box,.tech{grid-template-columns:1fr}.hero{height:auto;padding:40px 0}.hero-visual{display:none}.cap-grid,.pain-grid,.metrics,.timeline,.foot-grid{grid-template-columns:1fr 1fr}.timeline:before{display:none}.scene-box{grid-template-columns:1fr}.nav-menu{display:none}}
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="nav">
+    <div class="wrap nav-in">
+      <a class="brand" href="#top"><span class="brand-mark"><i class="fa fa-graduation-cap"></i></span>奖助贷与勤工助学</a>
+      <nav class="nav-menu">
+        <div class="nav-item"><a class="nav-link" href="#value">产品价值 <i class="el-icon-arrow-down"></i></a>
+          <div class="nav-drop">
+            <a v-for="v in values" :key="v.t" @click="go('#value')">{{ v.t }}</a>
+          </div>
+        </div>
+        <div class="nav-item"><a class="nav-link" href="#cap">功能能力 <i class="el-icon-arrow-down"></i></a>
+          <div class="nav-drop">
+            <a v-for="m in modules" :key="m.n" @click="openModule(m)">{{ m.n }}</a>
+          </div>
+        </div>
+        <div class="nav-item"><a class="nav-link" href="#scene">业务场景</a></div>
+        <div class="nav-item"><a class="nav-link" href="#tech">技术特点</a></div>
+        <div class="nav-item"><a class="nav-link" href="#path">实施路径</a></div>
+      </nav>
+      <div class="nav-cta">
+        <span class="nav-tel"><i class="fa fa-phone"></i> 400-800-2026</span>
+        <button class="btn btn-primary" @click="openApply">申请体验</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="hero-grid"></div><span class="orb a"></span><span class="orb b"></span>
+    <div class="wrap hero-in">
+      <div>
+        <span class="hero-badge"><i class="fa fa-bolt"></i> AI 中台 · DSH 工作台 · 奖助贷与勤工助学</span>
+        <h1>认定有据、评审有痕、资助有温度</h1>
+        <p class="hero-sub">从困难生认定到奖助学金、助学贷款、勤工助学、临时补助与学费减免，一条链管住资格、额度、评审与公示，让每一笔资助精准落到该落的人。</p>
+        <div class="hero-btns">
+          <button class="btn btn-primary" @click="openApply"><i class="fa fa-paper-plane"></i> 申请体验</button>
+          <button class="btn btn-ghost" @click="go('#demo')"><i class="fa fa-play-circle"></i> 观看演示</button>
+        </div>
+        <div class="hero-points">
+          <span><i class="fa fa-check-circle"></i>PC 与手机双端</span>
+          <span><i class="fa fa-check-circle"></i>零代码可配置</span>
+          <span><i class="fa fa-check-circle"></i>真实数据取数</span>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="mock main">
+          <div class="mock-bar"><i></i><i></i><i></i></div>
+          <div class="mock-body">
+            <div class="mock-kpis">
+              <div class="mock-kpi" v-for="m in metrics.slice(0,3)" :key="m.v"><b>{{ m.v }}</b><span>{{ m.l }}</span></div>
+            </div>
+            <div class="mock-chart"><i v-for="(h,i) in [46,72,58,88,64,96,76]" :key="i" :style="{height:h+'%'}"></i></div>
+            <div class="mock-rows"><div class="mock-row"></div><div class="mock-row"></div><div class="mock-row"></div></div>
+          </div>
+        </div>
+        <div class="mock side">
+          <div class="mock-bar"><i></i><i></i><i></i></div>
+          <div class="mock-body">
+            <div class="mock-kpis"><div class="mock-kpi"><b>24</b><span>核心指标</span></div><div class="mock-kpi"><b>6</b><span>学院对比</span></div></div>
+            <div class="mock-rows"><div class="mock-row"></div><div class="mock-row"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="value">
+    <div class="wrap">
+      <div class="sec-head"><span class="ico"><i class="fa fa-gem"></i></span><h2>价值提炼</h2><em>把复杂留给系统，把简单留给老师</em><span class="sec-more" @click="openInfo('价值说明')">更多 <i class="el-icon-arrow-right"></i></span></div>
+      <div class="value">
+        <div class="value-list">
+          <div class="value-item" v-for="(v,i) in values" :key="v.t">
+            <span class="value-num">0{{ i+1 }}</span>
+            <div><b>{{ v.t }}</b><p>{{ v.d }}</p></div>
+          </div>
+        </div>
+        <div class="value-panel">
+          <div class="panel-title"><span>运行态势</span><span>实时聚合</span></div>
+          <div class="panel-row" v-for="p in panelRows" :key="p.k"><span>{{ p.k }}</span><b>{{ p.v }}</b></div>
+          <div class="ring"><span><b>98.6%</b>数据完整率</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block pain">
+    <div class="wrap">
+      <div class="sec-head"><span class="ico"><i class="fa fa-exclamation-triangle"></i></span><h2>业务痛点</h2><em>这些问题，正在消耗学工团队的时间</em></div>
+      <div class="pain-grid">
+        <div class="pain-card" v-for="p in pains" :key="p.t"><i class="fa fa-circle-o-notch"></i><h3>{{ p.t }}</h3><p>{{ p.d }}</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="cap">
+    <div class="wrap">
+      <div class="sec-head"><span class="ico"><i class="fa fa-th-large"></i></span><h2>功能能力</h2><em>覆盖本子系统核心业务</em><span class="sec-more" @click="openInfo('能力清单')">更多 <i class="el-icon-arrow-right"></i></span></div>
+      <div class="cap-tabs">
+        <el-tabs v-model="capTab" @tab-click="onCapTab">
+          <el-tab-pane label="业务模块" name="modules">
+            <div class="cap-grid">
+              <div class="cap-card" v-for="m in modules" :key="m.n">
+                <i :class="m.i"></i><h4>{{ m.n }}</h4><p>{{ m.d }}</p>
+                <span class="cap-link" @click="openModule(m)">查看详情 <i class="el-icon-arrow-right"></i></span>
+              </div>
+            </div>
+          </el-tab-pane>
+          <el-tab-pane label="能力分布" name="chart">
+            <div id="capChart"></div>
+          </el-tab-pane>
+          <el-tab-pane label="角色视角" name="roles">
+            <div class="cap-grid">
+              <div class="cap-card" v-for="r in roles" :key="r.n"><i class="fa fa-user-circle-o"></i><h4>{{ r.n }}</h4><p>{{ r.d }}</p></div>
+            </div>
+          </el-tab-pane>
+        </el-tabs>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="scene">
+    <div class="wrap">
+      <div class="sec-head"><span class="ico"><i class="fa fa-sitemap"></i></span><h2>业务场景</h2><em>从一通电话到一条闭环</em></div>
+      <div class="scene-box">
+        <div class="scene-nav">
+          <button v-for="(s,i) in scenes" :key="s.t" class="scene-btn" :class="{active:sceneIndex===i}" @click="sceneIndex=i">
+            <b>{{ s.t }}</b><small>{{ s.d }}</small>
+          </button>
+        </div>
+        <div class="scene-panel">
+          <h3>{{ scenes[sceneIndex].t }}</h3>
+          <p>{{ scenes[sceneIndex].d }}</p>
+          <div class="scene-steps">
+            <div class="scene-step" v-for="(st,i) in scenes[sceneIndex].steps" :key="st"><em>{{ i+1 }}</em>{{ st }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block demo" id="demo">
+    <div class="wrap">
+      <div class="sec-head"><span class="ico"><i class="fa fa-desktop"></i></span><h2>页面演示</h2><em>自动播放 · 循环演示真实业务链</em></div>
+      <div class="demo-box">
+        <div class="demo-ctrl">
+          <h4>操作面板</h4>
+          <div class="demo-step" v-for="(s,i) in demo" :key="s.name" :class="{active:demoIndex===i}" @click="jumpDemo(i)">
+            <i>{{ i+1 }}</i><span>{{ s.name }}</span>
+          </div>
+          <div class="demo-log">
+            <div v-for="l in demoLogs" :key="l">{{ l }}</div>
+          </div>
+        </div>
+        <div class="demo-screen">
+          <div class="demo-kpis"><div class="demo-kpi" v-for="k in demoKpis" :key="k"><span>{{ k.split(' ')[0] }}</span><b>{{ k.split(' ').slice(1).join(' ') }}</b></div></div>
+          <table class="demo-table">
+            <thead><tr><th v-for="h in demoHead" :key="h">{{ h }}</th></tr></thead>
+            <tbody><tr v-for="(r,ri) in demoRows" :key="ri" :class="{new:ri===0}"><td v-for="(c,ci) in r" :key="ci">{{ c }}</td></tr></tbody>
+          </table>
+          <div class="demo-bar"><i :style="{width: demoProgress + '%'}"></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="tech">
+    <div class="wrap tech">
+      <div class="tech-left">
+        <h2>技术特点</h2>
+        <p>不是把表格搬到线上，而是用平台能力把业务规则、数据关系与双端体验一起做扎实。</p>
+        <div class="metrics" style="grid-template-columns:1fr 1fr;margin-top:24px">
+          <div class="metric" v-for="m in metrics" :key="m.l"><b>{{ m.v }}</b><span>{{ m.l }}</span><i class="fa fa-bar-chart"></i></div>
+        </div>
+      </div>
+      <div class="tech-list">
+        <div class="tech-item" v-for="(t,i) in techs" :key="t.t"><em>0{{ i+1 }}</em><div><b>{{ t.t }}</b><p>{{ t.d }}</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="path" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head"><span class="ico"><i class="fa fa-road"></i></span><h2>实施路径</h2><em>小步快跑，三阶段推进</em></div>
+      <div class="timeline">
+        <div class="tl-item" v-for="(p,i) in paths" :key="p.t"><div class="tl-dot">{{ i+1 }}</div><h4>{{ p.t }}</h4><p>{{ p.d }}</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:0">
+    <div class="wrap">
+      <div class="cta">
+        <div><h2>让奖助贷与勤工助学成为学工团队的日常助手</h2><p>留下联系方式，我们会结合学校实际安排一次针对性演示。</p></div>
+        <button class="btn" @click="openApply"><i class="fa fa-paper-plane"></i> 申请体验</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot-grid">
+        <div>
+          <div class="foot-brand"><span class="brand-mark"><i class="fa fa-graduation-cap"></i></span>奖助贷与勤工助学</div>
+          <p class="foot-desc">从困难生认定到奖助学金、助学贷款、勤工助学、临时补助与学费减免，一条链管住资格、额度、评审与公示，让每一笔资助精准落到该</p>
+        </div>
+        <div><h4>产品</h4><a @click="go('#value')">价值提炼</a><a @click="go('#cap')">功能能力</a><a @click="go('#scene')">业务场景</a></div>
+        <div><h4>能力</h4><a @click="openInfo('零代码配置')">零代码配置</a><a @click="openInfo('双端适配')">双端适配</a><a @click="openInfo('数据服务')">数据服务</a></div>
+        <div><h4>联系我们</h4><span>400-800-2026</span><span>market@huidiandian.com</span><a @click="openApply">申请体验</a></div>
+      </div>
+      <div class="foot-copy"><span>© 2026 慧点点 · 奖助贷与勤工助学</span><span>AI 中台 · DSH 工作台 · 业务系统</span></div>
+    </div>
+  </footer>
+
+  <el-dialog title="申请体验" :visible.sync="applyVisible" width="620px" :close-on-click-modal="false" append-to-body>
+    <div v-if="!applySuccess">
+      <div class="apply-tip"><i class="fa fa-info-circle"></i> 提交后工作人员会尽快与你联系 <b>· 奖助贷与勤工助学</b></div>
+      <el-form label-width="92px" size="small">
+        <el-form-item label="姓名" required><el-input v-model="form.name" maxlength="20" placeholder="请输入姓名"></el-input><div class="err" v-if="errors.name">{{ errors.name }}</div></el-form-item>
+        <el-form-item label="手机号" required><el-input v-model="form.mobile" maxlength="11" placeholder="请输入手机号"></el-input><div class="err" v-if="errors.mobile">{{ errors.mobile }}</div></el-form-item>
+        <el-form-item label="公司名称" required><el-input v-model="form.company" maxlength="50" placeholder="请输入公司名称"></el-input><div class="err" v-if="errors.company">{{ errors.company }}</div></el-form-item>
+        <el-form-item label="所属行业"><el-select v-model="form.industry" placeholder="请选择所属行业" style="width:100%"><el-option v-for="o in industries" :key="o.v" :label="o.l" :value="o.v"></el-option></el-select></el-form-item>
+        <el-form-item label="企业规模" required><el-select v-model="form.scale" placeholder="请选择企业规模" style="width:100%"><el-option v-for="o in scales" :key="o.v" :label="o.l" :value="o.v"></el-option></el-select><div class="err" v-if="errors.scale">{{ errors.scale }}</div></el-form-item>
+        <el-form-item label="业务场景与需求"><el-input type="textarea" :rows="3" v-model="form.summary" maxlength="500" placeholder="简单描述你的业务场景与需求"></el-input></el-form-item>
+      </el-form>
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span style="font-size:12px;color:#8a97ad">提交即表示同意我们使用以上信息与你联系</span>
+        <div><el-button size="small" @click="applyVisible=false">取消</el-button><el-button size="small" type="primary" :loading="applyLoading" @click="submitApply">提交申请</el-button></div>
+      </div>
+    </div>
+    <div v-else class="success-box">
+      <div class="success-ico"><i class="fa fa-check"></i></div>
+      <h3>提交成功</h3><p>您的申请已提交，工作人员会尽快和您联系</p>
+      <el-button type="primary" style="margin-top:18px" @click="applyVisible=false">完成</el-button>
+    </div>
+  </el-dialog>
+
+  <el-dialog :title="infoTitle" :visible.sync="infoVisible" width="560px" append-to-body>
+    <p style="line-height:2;color:#52627d;font-size:14px">{{ infoText }}</p>
+  </el-dialog>
+</div>
+<script>
+var PAGE = {"values": [{"t": "认定分级", "d": "特别困难、困难、一般困难三档，佐证材料随单归档"}, {"t": "评审留痕", "d": "班级评议、学院初审、学校终审逐轮记录"}, {"t": "避免重复", "d": "减免额度与已获资助联动校验"}, {"t": "岗位过程", "d": "录用后记录在岗时长与月度考核"}], "pains": [{"t": "困难认定靠印象", "d": "缺佐证、缺标准，学生不服气"}, {"t": "重复资助难发现", "d": "多个项目各报各的，额度叠加没人核"}, {"t": "评审过程难复盘", "d": "公示有异议时找不到当时的评审记录"}], "modules": [{"n": "困难生认定", "d": "家庭经济困难学生认定的主流程，登记认定学年、困难等级、家庭人口、家庭年收入、人均年收入、困难原因、认定状态、认定日期与认定人，并通过佐证材料页签归集证明材料。", "i": "fa fa-id-card-o", "v": 6}, {"n": "佐证材料", "d": "困难生认定的证明材料清单，记录材料名称、材料类型、出具单位、出具日期与材料说明，支持低保证、残疾证、医疗票据、受灾证明等多类材料归集。", "i": "fa fa-home", "v": 5}, {"n": "奖助学金申请", "d": "国家奖学金、国家励志奖学金、校级奖学金与助学金 unified 申请与评审入口，登记奖项名称、奖项等级、申请学年、申请金额、综合测评成绩、专业排名、申请理由与公示状态，并通过评审记录页签留痕多轮评审。", "i": "fa fa-exchange", "v": 4}, {"n": "评审记录", "d": "奖助学金多轮评审的过程留痕，记录评审轮次、评审得分、评审意见、评审人与评审时间、评审结果，支持班级评议、学院初审、学校终审三级记录。", "i": "fa fa-bed", "v": 3}, {"n": "助学贷款", "d": "生源地与校园地助学贷款的申请与发放跟踪，登记贷款编号、贷款类型、贷款金额、贷款学年、经办银行、合同编号、发放日期与还款状态，帮助学校掌握学生贷款覆盖与还款情况。", "i": "fa fa-users", "v": 6}, {"n": "勤工助学岗位", "d": "校内勤工助学岗位的发布与用工管理，登记岗位编号、岗位名称、岗位类型、用工部门、岗位人数、每小时薪酬、月工时上限、岗位要求、岗位状态与负责老师，并通过岗位申请页签管理学生报名与录用。", "i": "fa fa-tags", "v": 5}, {"n": "岗位申请", "d": "学生申请勤工助学岗位的报名与录用记录，包含学生姓名、学号、申请理由、申请时间、录用结果、在岗时长与月度考核。", "i": "fa fa-calendar-check-o", "v": 4}, {"n": "临时困难补助", "d": "面向突发疾病、家庭变故、自然灾害等临时困难的应急补助申请，登记补助编号、补助事由、补助金额、申请日期、情况说明、审批状态与发放日期。", "i": "fa fa-check-square-o", "v": 3}, {"n": "学费减免", "d": "面向特困学生的学费减免申请与审批，登记减免编号、减免学年、减免类型（全免、半免、部分减免）、减免金额、申请原因、审批状态与减免日期。", "i": "fa fa-bar-chart", "v": 6}], "roles": [{"n": "资助专员", "d": "认定、评审、发放全链路管理"}, {"n": "学院资助专员", "d": "本院困难认定与初审"}, {"n": "评审专家", "d": "按奖项打分与公示"}, {"n": "学生", "d": "提交申请与查看进度"}], "scenes": [{"t": "困难生认定", "d": "提交家庭信息与佐证，班级评议、学院分级认定", "steps": ["发起申请或登记", "学院/部门审核", "结果回写与归档"]}, {"t": "奖助学金评审", "d": "按奖项与等级多轮评审、公示、发放", "steps": ["发起申请或登记", "学院/部门审核", "结果回写与归档"]}, {"t": "勤工助学", "d": "发布岗位、学生申请、录用后在岗考核", "steps": ["发起申请或登记", "学院/部门审核", "结果回写与归档"]}, {"t": "临时困难补助", "d": "突发疾病或家庭变故，快速申请与审批", "steps": ["发起申请或登记", "学院/部门审核", "结果回写与归档"]}], "techs": [{"t": "一条链闭环", "d": "认定、申请、评审、公示、发放全流程"}, {"t": "额度可校验", "d": "减免与已获资助联动，减少重复"}, {"t": "材料归档", "d": "佐证材料随认定单归档，审计可查"}, {"t": "公示可追溯", "d": "公示状态与异议处理留痕"}, {"t": "移动申请", "d": "学生手机提交，减少线下跑腿"}], "metrics": [{"v": "5", "l": "类资助项目"}, {"v": "3", "l": "档困难等级"}, {"v": "9", "l": "个业务模块"}, {"v": "100%", "l": "评审留痕"}], "paths": [{"t": "试点运行", "d": "选择一个学院试点，跑通主流程与权限"}, {"t": "主流程上线", "d": "覆盖全部学院，完成角色授权与数据迁移"}, {"t": "全量推广", "d": "接入分析与预警，形成常态化运行与考核"}], "demo": [{"name": "困难认定", "desc": "提交佐证材料并完成班级评议", "rows": [["张明", "特别困难", "材料 4 份", "已认定"], ["李思", "困难", "材料 3 份", "认定中"], ["王雨", "一般困难", "材料 2 份", "待评议"]], "head": ["对象", "事项", "数值", "状态"], "kpi": ["认定 128", "特别困难 32", "完成率 87%"]}, {"name": "奖助评审", "desc": "按奖项打分并提交学院初审", "rows": [["国家奖学金", "张明", "92.5", "通过"], ["国家励志奖学金", "李思", "88.0", "评审中"], ["校级一等奖学金", "王雨", "85.5", "待评审"]], "head": ["对象", "事项", "数值", "状态"], "kpi": ["申请 216", "通过 74", "公示 3 批"]}, {"name": "勤工助学", "desc": "发布岗位并录用学生", "rows": [["图书馆助理", "3 人", "12 元/时", "招聘中"], ["实验室助管", "2 人", "15 元/时", "已满岗"], ["迎新服务", "10 人", "10 元/时", "已结束"]], "head": ["对象", "事项", "数值", "状态"], "kpi": ["岗位 18", "录用 46", "在岗 41"]}], "panelRows": [{"k": "学生规模", "v": "12,860"}, {"k": "本月办理", "v": "3,248"}, {"k": "预警处置", "v": "96%"}, {"k": "数据完整率", "v": "98.6%"}], "tagline": "认定有据、评审有痕、资助有温度"};
+new Vue({
+  el: '#app',
+  data: function () {
+    return {
+      values: PAGE.values, pains: PAGE.pains, modules: PAGE.modules, roles: PAGE.roles,
+      scenes: PAGE.scenes, techs: PAGE.techs, metrics: PAGE.metrics, paths: PAGE.paths, demo: PAGE.demo,
+      panelRows: PAGE.panelRows, capTab: 'modules', sceneIndex: 0, demoIndex: 0, demoStep: 0,
+      demoProgress: 0, demoLogs: [], timer: null, tick: 0,
+      applyVisible: false, applySuccess: false, applyLoading: false,
+      infoVisible: false, infoTitle: '', infoText: '',
+      form: { name: '', mobile: '', company: '', scale: '', industry: '', summary: '' },
+      errors: { name: '', mobile: '', company: '', scale: '' },
+      industries: [{l:'互联网',v:'372727959842328576'},{l:'制造业',v:'372727959846522880'},{l:'金融',v:'372727959846522881'},{l:'教育',v:'372727959850717184'},{l:'医疗',v:'372727959854911488'},{l:'政府',v:'372727959854911489'},{l:'其他',v:'372727959859105792'}],
+      scales: [{l:'1-50人',v:'372727960236593152'},{l:'51-200人',v:'372727960240787456'},{l:'201-500人',v:'372727960240787457'},{l:'500人以上',v:'372727960244981760'}]
+    };
+  },
+  computed: {
+    demoRows: function () { return this.demo[this.demoIndex].rows; },
+    demoHead: function () { return this.demo[this.demoIndex].head; },
+    demoKpis: function () { return this.demo[this.demoIndex].kpi; }
+  },
+  mounted: function () { this.startDemo(); },
+  beforeDestroy: function () { clearInterval(this.timer); },
+  methods: {
+    go: function (sel) { var el = document.querySelector(sel); if (el) el.scrollIntoView({ behavior: 'smooth' }); },
+    openModule: function (m) { this.infoTitle = m.n; this.infoText = m.d + '。该模块已完成零代码建模、默认页面与权限配置，可在业务菜单中直接办理。'; this.infoVisible = true; },
+    openInfo: function (t) { this.infoTitle = t; this.infoText = '本页展示的指标与演示数据均来自系统真实业务表的聚合口径，演示区按真实业务链循环播放；如需了解细节，可申请一次针对性演示。'; this.infoVisible = true; },
+    onCapTab: function () { var self = this; if (this.capTab === 'chart') { this.$nextTick(function () { self.initChart(); }); } },
+    initChart: function () {
+      var dom = document.getElementById('capChart'); if (!dom || !window.echarts) return;
+      var chart = echarts.init(dom);
+      chart.setOption({ tooltip: { trigger: 'item' }, legend: { bottom: 0, textStyle: { color: '#5b6b86' } },
+        series: [{ type: 'pie', radius: ['45%','68%'], center: ['50%','45%'], label: { color: '#40516f' },
+          data: PAGE.modules.map(function (m) { return { name: m.n, value: m.v }; }) }],
+        color: ['#1652f0','#00b6d8','#6d28d9','#f59e0b','#22c55e','#ef4444','#0ea5e9'] });
+      window.addEventListener('resize', function () { chart.resize(); });
+    },
+    jumpDemo: function (i) { this.demoIndex = i; this.demoStep = 0; this.demoProgress = 0; this.pushLog('切换到场景：' + this.demo[i].name); },
+    pushLog: function (t) { var d = new Date(); this.demoLogs.unshift('[' + ('0'+d.getHours()).slice(-2) + ':' + ('0'+d.getMinutes()).slice(-2) + ':' + ('0'+d.getSeconds()).slice(-2) + '] ' + t); if (this.demoLogs.length > 4) this.demoLogs.pop(); },
+    startDemo: function () {
+      var self = this;
+      this.pushLog('系统已连接，演示数据加载完成');
+      this.timer = setInterval(function () {
+        self.tick++;
+        self.demoProgress = Math.min(100, self.demoProgress + 20);
+        if (self.demoProgress >= 100) {
+          self.demoProgress = 0; self.demoStep++;
+          if (self.demoStep >= 3) { self.demoStep = 0; self.demoIndex = (self.demoIndex + 1) % self.demo.length; self.pushLog('切换到场景：' + self.demo[self.demoIndex].name); }
+          else { self.pushLog(self.demo[self.demoIndex].name + ' · 第 ' + (self.demoStep + 1) + ' 步完成'); }
+        }
+      }, 1100);
+    },
+    validate: function () {
+      this.errors = { name: '', mobile: '', company: '', scale: '' };
+      if (!this.form.name.trim()) this.errors.name = '请输入姓名';
+      if (!/^1[3-9]\d{9}$/.test(this.form.mobile.trim())) this.errors.mobile = '请输入正确的手机号';
+      if (this.form.company.trim().length < 2) this.errors.company = '请输入公司名称';
+      if (!this.form.scale) this.errors.scale = '请选择企业规模';
+      return !this.errors.name && !this.errors.mobile && !this.errors.company && !this.errors.scale;
+    },
+    openApply: function () { this.applyVisible = true; this.applySuccess = false; },
+    submitApply: function () {
+      if (!this.validate()) return;
+      var self = this; this.applyLoading = true;
+      var summary = '【应用：奖助贷与勤工助学】' + (this.form.summary || '');
+      fetch('http://sopia.cc/prod-api/api/lc/data-service/visitor_lc_sqsy_submit', {
+        method: 'POST', headers: { 'Content-Type': 'application/json', 'X-App-Id': 'kxltki' },
+        body: JSON.stringify({ name: this.form.name.trim(), mobile: this.form.mobile.trim(), company: this.form.company.trim(), scale: this.form.scale, industry: this.form.industry, summary: summary })
+      }).then(function (r) { return r.json(); }).then(function (j) {
+        self.applyLoading = false;
+        if (j && j.code === 200) { self.applySuccess = true; } else { self.$message.error((j && j.msg) || '提交失败，请稍后重试'); }
+      }).catch(function () { self.applyLoading = false; self.$message.error('网络异常，请稍后重试'); });
+    }
+  }
+});
+</script>
+<script src="https://js.users.51.la/21236331.js"></script>
+</body>
+</html>

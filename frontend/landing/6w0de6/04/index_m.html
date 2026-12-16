@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>学生基础信息管理_高校学工一体化平台</title>
+<meta name="keywords" content="学生基础信息管理,高校学工,学工一体化,学生工作,AI中台,DSH工作台">
+<meta name="description" content="一人一档，让每一名学生的成长被看见。以学生主数据为源头，聚合家庭、住宿、学籍异动、班级与标签，让辅导员一屏读懂学生，让学工数据一次采集、多方复用。">
+<meta name="theme-color" content="#1652f0">
+<link rel="stylesheet" href="https://www.huidiandian.com/statics/main/plugins/fontawesome-free-5.15.4/css/all.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font-family:"PingFang SC","Microsoft YaHei",Arial,sans-serif;color:#16325c;background:#f6f9ff;font-size:14px;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+img{display:none}
+:root{--c1:#1652f0;--c2:#00b6d8}
+/* nav */
+.mnav{position:fixed;left:0;right:0;top:0;height:56px;z-index:70;background:rgba(255,255,255,.96);border-bottom:1px solid #e6eefb;backdrop-filter:blur(10px)}
+.mnav-in{height:56px;padding:0 14px;display:flex;align-items:center;justify-content:space-between}
+.mbrand{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:800;white-space:nowrap;max-width:70%;overflow:hidden;text-overflow:ellipsis}
+.mbrand i{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px}
+.burger{width:44px;height:44px;border:none;background:#f1f6ff;border-radius:10px;color:var(--c1);font-size:18px}
+.mmenu{position:fixed;left:0;right:0;top:56px;z-index:69;background:#fff;border-bottom:1px solid #e6eefb;padding:8px 14px 14px;display:none;box-shadow:0 18px 30px rgba(22,50,92,.1)}
+.mmenu.open{display:block}
+.mmenu a{display:flex;align-items:center;justify-content:space-between;height:46px;font-size:14px;color:#40516f;border-bottom:1px dashed #eef3fb}
+.mmenu a:last-child{border-bottom:none}
+/* hero */
+.hero{position:relative;margin-top:56px;min-height:70vh;padding:26px 16px 28px;overflow:hidden;background:radial-gradient(75% 55% at 10% 0%,rgba(22,82,240,.18),transparent 60%),radial-gradient(65% 50% at 95% 10%,rgba(0,182,216,.16),transparent 62%),linear-gradient(168deg,#eef5ff 0%,#f9fcff 48%,#eaf2ff 100%)}
+.hero-canvas{position:absolute;inset:0;z-index:0;opacity:.85}
+.hero-in{position:relative;z-index:2}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:var(--c1);background:rgba(255,255,255,.9);border:1px solid #d5e4ff;border-radius:20px;padding:5px 11px;box-shadow:0 4px 12px rgba(22,82,240,.1)}
+.hero h1{font-size:27px;line-height:1.28;margin:14px 0 10px;font-weight:800;letter-spacing:.3px;background:linear-gradient(92deg,var(--c1),var(--c2) 70%,#0e7490);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-sub{font-size:13px;line-height:1.8;color:#3c4b66;margin-bottom:12px}
+.typing{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--c1);background:rgba(255,255,255,.78);border:1px dashed #c8dbff;border-radius:9px;padding:7px 10px;margin-bottom:14px;min-height:36px}
+.typing i{font-size:11px}
+.hero-btns{display:flex;gap:10px;margin-bottom:16px}
+.hero-btns button{flex:1;min-height:46px;border-radius:23px;border:none;font-size:14px;font-weight:600}
+.b1{background:linear-gradient(96deg,var(--c1),var(--c2));color:#fff;box-shadow:0 10px 22px rgba(22,82,240,.22)}
+.b2{background:#fff;color:var(--c1);border:1px solid #cfe0ff}
+.silhouette{background:#fff;border:1px solid #e2ecfb;border-radius:14px;box-shadow:0 18px 40px rgba(22,50,92,.12);overflow:hidden;animation:float 7s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.sil-bar{height:30px;background:linear-gradient(90deg,#f4f8ff,#eaf2ff);display:flex;align-items:center;gap:5px;padding:0 10px}
+.sil-bar i{width:6px;height:6px;border-radius:50%;background:#c8d8f5}
+.sil-body{padding:12px}
+.sil-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:10px}
+.sil-kpi{background:#f6faff;border:1px solid #e6eefb;border-radius:7px;padding:7px}
+.sil-kpi b{display:block;font-size:15px;color:#16325c}
+.sil-kpi span{font-size:9px;color:#8a97ad}
+.sil-chart{display:flex;align-items:flex-end;gap:6px;height:72px;border-bottom:1px dashed #e6eefb;padding:4px}
+.sil-chart i{flex:1;background:linear-gradient(180deg,var(--c2),var(--c1));border-radius:3px 3px 0 0;animation:grow 3.4s ease-in-out infinite}
+@keyframes grow{0%,100%{transform:scaleY(.7)}50%{transform:scaleY(1)}}
+/* sections */
+section{padding:34px 16px}
+.shead{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.shead i.ico{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,rgba(22,82,240,.12),rgba(0,182,216,.16));color:var(--c1);display:flex;align-items:center;justify-content:center;font-size:15px}
+.shead h2{font-size:21px}
+.shead em{font-style:normal;font-size:11px;color:#8a97ad;display:block;margin-top:2px}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.metric{border-radius:13px;padding:16px;color:#fff;position:relative;overflow:hidden;min-height:96px}
+.metric:nth-child(1){background:linear-gradient(135deg,#1652f0,#3f8cff)}
+.metric:nth-child(2){background:linear-gradient(135deg,#0e7490,#22d3ee)}
+.metric:nth-child(3){background:linear-gradient(135deg,#6d28d9,#a855f7)}
+.metric:nth-child(4){background:linear-gradient(135deg,#b45309,#f59e0b)}
+.metric b{font-size:25px;display:block}
+.metric span{font-size:11px;opacity:.92;display:block;margin-top:5px}
+.metric i{position:absolute;right:10px;bottom:8px;font-size:30px;opacity:.18}
+.cards{display:flex;flex-direction:column;gap:10px}
+.card{background:#fff;border:1px solid #e6eefb;border-radius:12px;padding:14px}
+.card b{display:block;font-size:15px;margin-bottom:5px}
+.card p{font-size:12px;color:#6b7a99;line-height:1.75}
+.pain{background:linear-gradient(180deg,#f1f7ff,#fbfdff)}
+.pain .card:before{content:"";display:block;width:26px;height:3px;background:linear-gradient(90deg,var(--c1),var(--c2));border-radius:2px;margin-bottom:10px}
+/* tabs */
+.tabs{display:flex;background:#e9f0fb;border-radius:10px;padding:4px;margin-bottom:12px}
+.tabs button{flex:1;min-height:42px;border:none;background:transparent;color:#52627d;font-size:13px;border-radius:8px}
+.tabs button.on{background:#fff;color:var(--c1);font-weight:700;box-shadow:0 2px 8px rgba(37,99,235,.12)}
+.cap-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cap{background:#fff;border:1px solid #e6eefb;border-radius:11px;padding:12px}
+.cap i{color:var(--c1);font-size:16px}
+.cap b{display:block;font-size:13px;margin:7px 0 4px}
+.cap p{font-size:11px;color:#6b7a99;line-height:1.6;min-height:52px}
+/* accordion */
+.acc{display:flex;flex-direction:column;gap:8px}
+.acc-item{background:#fff;border:1px solid #e6eefb;border-radius:11px;overflow:hidden}
+.acc-head{display:flex;align-items:center;justify-content:space-between;padding:14px;min-height:50px;font-size:14px;font-weight:600;cursor:pointer}
+.acc-head i{color:var(--c1);transition:.25s}
+.acc-body{display:none;padding:0 14px 14px;font-size:12px;color:#6b7a99;line-height:1.8}
+.acc-item.open .acc-body{display:block}
+.acc-item.open .acc-head i{transform:rotate(180deg)}
+.acc-steps{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.acc-steps span{background:#f6faff;border:1px solid #e6eefb;border-radius:7px;padding:8px 10px;font-size:12px;color:#40516f}
+/* demo */
+.demo{background:linear-gradient(165deg,#0e2a57,#123a76 60%,#0f4a8a);color:#fff}
+.demo .shead h2{color:#fff}.demo .shead em{color:#9fc0ee}
+.demo-card{background:#fff;border-radius:13px;padding:12px;color:#16325c}
+.demo-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:10px}
+.demo-kpi{background:#f4f9ff;border:1px solid #e6eefb;border-radius:8px;padding:8px}
+.demo-kpi span{font-size:10px;color:#8a97ad;display:block}
+.demo-kpi b{font-size:15px;color:var(--c1)}
+.demo-table{width:100%;border-collapse:collapse;font-size:11px}
+.demo-table th{text-align:left;color:#8a97ad;font-weight:500;padding:6px;border-bottom:1px solid #e6eefb;background:#f8fbff}
+.demo-table td{padding:7px 6px;border-bottom:1px dashed #eef3fb;color:#40516f}
+.demo-bar{height:5px;background:#eef3fb;border-radius:3px;margin-top:10px;overflow:hidden}
+.demo-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--c1),var(--c2));transition:width .4s}
+.demo-steps{display:flex;gap:6px;margin-bottom:10px;overflow-x:auto;scrollbar-width:none}
+.demo-steps::-webkit-scrollbar{display:none}
+.demo-steps button{flex:0 0 auto;min-height:38px;padding:0 12px;border-radius:19px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#cfe4ff;font-size:11px}
+.demo-steps button.on{background:rgba(80,170,255,.24);color:#fff;border-color:rgba(120,200,255,.5)}
+.demo-log{font-size:10px;color:#9fc0ee;margin-top:8px;line-height:1.7;height:34px;overflow:hidden}
+/* tech & timeline */
+.titem{display:flex;gap:12px;padding:13px 0;border-bottom:1px dashed #dbe8ff}
+.titem em{font-style:normal;font-size:18px;font-weight:800;color:#c9dcff;flex:0 0 34px}
+.titem b{display:block;font-size:14px;margin-bottom:3px}
+.titem p{font-size:12px;color:#6b7a99;line-height:1.7}
+.tl{display:flex;flex-direction:column;gap:12px;position:relative;padding-left:20px}
+.tl:before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:2px;background:linear-gradient(180deg,var(--c1),var(--c2))}
+.tl-item{position:relative}
+.tl-item:before{content:"";position:absolute;left:-19px;top:4px;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--c1)}
+.tl-item b{font-size:14px;display:block;margin-bottom:3px}
+.tl-item p{font-size:12px;color:#6b7a99;line-height:1.7}
+.cta{margin:0 16px 20px;background:linear-gradient(120deg,var(--c1),var(--c2));border-radius:16px;padding:22px;color:#fff;text-align:center}
+.cta h3{font-size:19px;margin-bottom:8px}
+.cta p{font-size:12px;opacity:.92;line-height:1.7;margin-bottom:14px}
+.cta button{width:100%;min-height:46px;border:none;border-radius:23px;background:#fff;color:var(--c1);font-size:15px;font-weight:700}
+footer{background:#0d2244;color:#8fa5c8;padding:28px 16px 20px;font-size:12px;text-align:center}
+footer .fb{color:#fff;font-size:15px;font-weight:700;margin-bottom:8px}
+footer p{line-height:1.8;margin-bottom:12px}
+footer .fl{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+footer .fl span{color:#8fa5c8}
+footer .copy{border-top:1px solid rgba(255,255,255,.1);padding-top:12px;font-size:11px;color:#7f95b8}
+/* modal */
+.mask{position:fixed;inset:0;background:rgba(10,25,50,.5);z-index:90;display:none;align-items:flex-end}
+.mask.open{display:flex}
+.sheet{width:100%;max-height:88vh;overflow-y:auto;background:#fff;border-radius:18px 18px 0 0;padding:18px 16px 24px;animation:up .28s ease}
+@keyframes up{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.sheet h3{font-size:18px;margin-bottom:4px}
+.sheet .tip{font-size:11px;color:#8a97ad;margin-bottom:14px}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:12px;color:#52627d;margin-bottom:5px}
+.field label em{color:#ef4444;font-style:normal}
+.field input,.field select,.field textarea{width:100%;min-height:44px;border:1px solid #dbe8ff;border-radius:9px;padding:10px 12px;font-size:14px;color:#16325c;background:#fbfdff;outline:none}
+.field textarea{min-height:80px;resize:none}
+.field .err{color:#ef4444;font-size:11px;margin-top:4px}
+.sheet-foot{display:flex;gap:10px;margin-top:14px}
+.sheet-foot button{flex:1;min-height:46px;border-radius:23px;border:none;font-size:15px}
+.sheet-foot .cancel{background:#f1f6ff;color:#52627d}
+.sheet-foot .ok{background:linear-gradient(96deg,var(--c1),var(--c2));color:#fff}
+.success{text-align:center;padding:18px 0}
+.success .ico{width:62px;height:62px;border-radius:50%;background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;margin:0 auto 14px}
+.success h3{font-size:19px;margin-bottom:6px}
+.success p{font-size:13px;color:#6b7a99}
+@media (min-width:520px){.hero-in,.demo-card{max-width:520px;margin:0 auto}}
+</style>
+</head>
+<body>
+<nav class="mnav"><div class="mnav-in"><div class="mbrand"><i class="fa fa-graduation-cap"></i>学生基础信息管理</div><button class="burger" id="burger" aria-label="菜单"><i class="fa fa-bars"></i></button></div></nav>
+<div class="mmenu" id="mmenu">
+  <a href="#value">产品价值 <i class="fa fa-angle-right"></i></a>
+  <a href="#cap">功能能力 <i class="fa fa-angle-right"></i></a>
+  <a href="#scene">业务场景 <i class="fa fa-angle-right"></i></a>
+  <a href="#tech">技术特点 <i class="fa fa-angle-right"></i></a>
+  <a href="#path">实施路径 <i class="fa fa-angle-right"></i></a>
+  <a href="#" class="js-apply">申请体验 <i class="fa fa-paper-plane"></i></a>
+</div>
+
+<header class="hero">
+  <canvas class="hero-canvas" id="heroCanvas"></canvas>
+  <div class="hero-in">
+    <span class="badge"><i class="fa fa-bolt"></i> AI 中台 · DSH 工作台 · 学生基础信息管理</span>
+    <h1>一人一档，让每一名学生的成长被看见</h1>
+    <p class="hero-sub">以学生主数据为源头，聚合家庭、住宿、学籍异动、班级与标签，让辅导员一屏读懂学生，让学工数据一次采集、多方复用。</p>
+    <div class="typing"><i class="fa fa-commenting-o"></i><span id="typingText">正在加载场景…</span></div>
+    <div class="hero-btns"><button class="b1 js-apply">申请体验</button><button class="b2" id="watchDemo">观看演示</button></div>
+    <div class="silhouette">
+      <div class="sil-bar"><i></i><i></i><i></i></div>
+      <div class="sil-body">
+        <div class="sil-kpis"><div class="sil-kpi"><b>12.8k</b><span>核心指标</span></div><div class="sil-kpi"><b>6</b><span>学院对比</span></div><div class="sil-kpi"><b>19</b><span>预警名单</span></div></div>
+        <div class="sil-chart"><i style="height:42%"></i><i style="height:68%"></i><i style="height:54%"></i><i style="height:86%"></i><i style="height:62%"></i><i style="height:94%"></i><i style="height:72%"></i></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="metrics"><div class="metrics">
+  <div class="metric"><b>30+</b><span>学生档案字段</span><i class="fa fa-users"></i></div>
+  <div class="metric"><b>6</b><span>学院口径统一</span><i class="fa fa-check-circle"></i></div>
+  <div class="metric"><b>3</b><span>级数据范围</span><i class="fa fa-line-chart"></i></div>
+  <div class="metric"><b>100%</b><span>移动端可用</span><i class="fa fa-shield"></i></div>
+</div></section>
+
+<section id="value" style="padding-top:8px">
+  <div class="shead"><i class="ico fa fa-gem"></i><div><h2>价值提炼</h2><em>把复杂留给系统，把简单留给老师</em></div></div>
+  <div class="cards" id="valueCards"></div>
+</section>
+
+<section class="pain" id="pain">
+  <div class="shead"><i class="ico fa fa-exclamation-triangle"></i><div><h2>业务痛点</h2><em>这些问题正在消耗学工团队的时间</em></div></div>
+  <div class="cards" id="painCards"></div>
+</section>
+
+<section id="cap">
+  <div class="shead"><i class="ico fa fa-th-large"></i><div><h2>功能能力</h2><em>覆盖本子系统核心业务</em></div></div>
+  <div class="tabs" id="capTabs"><button class="on" data-tab="all">全部模块</button><button data-tab="core">核心场景</button></div>
+  <div class="cap-grid" id="capGrid"></div>
+</section>
+
+<section id="scene">
+  <div class="shead"><i class="ico fa fa-sitemap"></i><div><h2>业务场景</h2><em>点击展开，查看办理步骤</em></div></div>
+  <div class="acc" id="acc"></div>
+</section>
+
+<section class="demo" id="demo">
+  <div class="shead"><i class="ico fa fa-desktop"></i><div><h2>页面演示</h2><em>自动播放 · 循环演示</em></div></div>
+  <div class="demo-steps" id="demoSteps"></div>
+  <div class="demo-card">
+    <div class="demo-kpis" id="demoKpis"></div>
+    <table class="demo-table"><thead id="demoHead"></thead><tbody id="demoBody"></tbody></table>
+    <div class="demo-bar"><i id="demoBar" style="width:0"></i></div>
+  </div>
+  <div class="demo-log" id="demoLog"></div>
+</section>
+
+<section id="tech">
+  <div class="shead"><i class="ico fa fa-cogs"></i><div><h2>技术特点</h2><em>平台能力支撑，双端一致</em></div></div>
+  <div id="techList"></div>
+</section>
+
+<section id="path">
+  <div class="shead"><i class="ico fa fa-road"></i><div><h2>实施路径</h2><em>小步快跑，三阶段推进</em></div></div>
+  <div class="tl" id="tl"></div>
+</section>
+
+<div class="cta"><h3>让学生基础信息管理成为学工团队的日常助手</h3><p>留下联系方式，我们会结合学校实际安排一次针对性演示。</p><button class="js-apply">申请体验</button></div>
+
+<footer>
+  <div class="fb">学生基础信息管理</div>
+  <p>以学生主数据为源头，聚合家庭、住宿、学籍异动、班级与标签，让辅导员一屏读懂学生，让学工数据一次采集、多方复用。</p>
+  <div class="fl"><span>产品价值</span><span>功能能力</span><span>联系我们</span></div>
+  <div class="copy">© 2026 慧点点 · AI 中台 · DSH 工作台 · 业务系统</div>
+</footer>
+
+<div class="mask" id="applyMask">
+  <div class="sheet">
+    <div id="applyForm">
+      <h3>申请体验</h3>
+      <p class="tip">提交后工作人员会尽快与你联系 · 学生基础信息管理</p>
+      <div class="field"><label>姓名 <em>*</em></label><input id="fName" maxlength="20" placeholder="请输入姓名"><div class="err" id="eName"></div></div>
+      <div class="field"><label>手机号 <em>*</em></label><input id="fMobile" maxlength="11" placeholder="请输入手机号"><div class="err" id="eMobile"></div></div>
+      <div class="field"><label>公司名称 <em>*</em></label><input id="fCompany" maxlength="50" placeholder="请输入公司名称"><div class="err" id="eCompany"></div></div>
+      <div class="field"><label>所属行业</label><select id="fIndustry"><option value="">请选择所属行业</option></select></div>
+      <div class="field"><label>企业规模 <em>*</em></label><select id="fScale"><option value="">请选择企业规模</option></select><div class="err" id="eScale"></div></div>
+      <div class="field"><label>业务场景与需求</label><textarea id="fSummary" maxlength="500" placeholder="简单描述你的业务场景与需求"></textarea></div>
+      <div class="sheet-foot"><button class="cancel" id="cancelApply">取消</button><button class="ok" id="submitApply">提交申请</button></div>
+    </div>
+    <div class="success" id="applySuccess" style="display:none">
+      <div class="ico"><i class="fa fa-check"></i></div>
+      <h3>提交成功</h3><p>您的申请已提交，工作人员会尽快和您联系</p>
+      <div class="sheet-foot"><button class="ok" id="doneApply">完成</button></div>
+    </div>
+  </div>
+</div>
+
+<script>
+var PAGE = {"values": [{"t": "一次采集", "d": "学生档案只建一张表，请假、资助、心理等业务统一引用，消除重复填报"}, {"t": "一屏画像", "d": "档案、家庭、住宿、异动以页签聚合，辅导员接手班级即可上手"}, {"t": "一数一源", "d": "学院、专业、班级口径统一，报表不再各说各话"}, {"t": "一端通办", "d": "PC 与手机同源，走访宿舍也能随时查学生"}], "pains": [{"t": "档案分散在多张 Excel", "d": "每次上报都要重新收集，数据版本对不上"}, {"t": "学生情况靠记忆", "d": "辅导员换人后，家庭与住宿情况要重新摸一遍"}, {"t": "数据质量难考核", "d": "学院不知道谁缺字段，治理没有抓手"}], "modules": [{"n": "学生基本信息", "d": "学生主数据的唯一台账，集中维护学号、姓名、性别、政治面貌、学院专业班级、联系方式、学籍状态、入学日期与家庭住址等档案信息，是请假、资助、心理、分析等全部学工业务的引用源头。", "i": "fa fa-id-card-o", "v": 6}, {"n": "家庭信息", "d": "记录学生家庭成员构成与家庭经济状况，包括成员姓名、与学生关系、工作单位、联系电话、年收入、是否监护人等，是困难生认定与资助等级评定的直接依据。", "i": "fa fa-home", "v": 5}, {"n": "学籍异动", "d": "覆盖休学、复学、转专业、退学、保留学籍等学籍异动全流程，登记异动编号、异动类型、申请日期、生效日期、异动原因与审批状态，并关联经办人。", "i": "fa fa-exchange", "v": 4}, {"n": "住宿信息", "d": "维护学生宿舍楼、房间号、床位号、入住与退宿日期、住宿状态、是否宿舍长等信息，支撑宿舍检查、夜不归宿排查与住宿调整。", "i": "fa fa-bed", "v": 3}, {"n": "班级信息", "d": "维护班级名称、班级编号、所属学院与专业、年级、班主任、学生人数、固定教室等基础信息，为考勤上报、谈心谈话、资助评议按班级组织提供统一口径。", "i": "fa fa-users", "v": 6}, {"n": "学生标签", "d": "面向学生群体打标与分层管理，维护标签名称、标签类型（学业、心理、资助、行为）、标签值、适用年级、标签说明与启用状态。", "i": "fa fa-tags", "v": 5}], "roles": [{"n": "学工处处长", "d": "看全校学生规模与结构，抓数据治理"}, {"n": "学院党委副书记", "d": "看本院班级与学生，督办重点学生"}, {"n": "辅导员", "d": "按班级查学生、看住宿、发起谈话"}, {"n": "学生干事", "d": "维护档案、批量导入导出"}], "scenes": [{"t": "新生入学建档", "d": "一次录入学号、学院专业班级、家庭与住宿，后续业务自动带出", "steps": ["发起申请或登记", "学院/部门审核", "结果回写与归档"]}, {"t": "辅导员接手班级", "d": "按班级看名单、住宿分布与学籍异动，重点关注一目了然", "steps": ["发起申请或登记", "学院/部门审核", "结果回写与归档"]}, {"t": "学生 360° 画像", "d": "以一名学生为主线，聚合家庭、住宿、异动与在校表现", "steps": ["发起申请或登记", "学院/部门审核", "结果回写与归档"]}, {"t": "学院数据治理", "d": "按学院左树核对完整度，批量导出上报", "steps": ["发起申请或登记", "学院/部门审核", "结果回写与归档"]}], "techs": [{"t": "主数据唯一", "d": "学生表只建一次，跨子系统以相关字段引用"}, {"t": "字典可运营", "d": "学院、政治面貌挂数据字典，运行期可维护"}, {"t": "页签聚合", "d": "主模块详情页以页签整合子模块，减少跳转"}, {"t": "移动优先", "d": "辅导员现场查学生、发起谈话一屏完成"}, {"t": "权限到人", "d": "按学院、班级、本人三级数据范围授权"}], "metrics": [{"v": "30+", "l": "学生档案字段"}, {"v": "6", "l": "学院口径统一"}, {"v": "3", "l": "级数据范围"}, {"v": "100%", "l": "移动端可用"}], "paths": [{"t": "试点运行", "d": "选择一个学院试点，跑通主流程与权限"}, {"t": "主流程上线", "d": "覆盖全部学院，完成角色授权与数据迁移"}, {"t": "全量推广", "d": "接入分析与预警，形成常态化运行与考核"}], "demo": [{"name": "新生建档", "desc": "录入学生档案并自动带出班级与学院", "rows": [["2025-09-01", "张明", "计算机学院", "软件2501班", "已建档"], ["2025-09-01", "李思", "经济管理学院", "工商2501班", "已建档"], ["2025-09-02", "王雨", "外国语学院", "英语2501班", "待补家庭信息"]], "head": ["时间", "对象", "事项", "数值", "状态"], "kpi": ["新增档案 128", "完整率 96%", "待补 12"]}, {"name": "画像查看", "desc": "打开学生画像，页签切换家庭与住宿", "rows": [["张明", "家庭 3 人", "1号楼 302", "在读"], ["李思", "家庭 4 人", "2号楼 105", "在读"], ["王雨", "家庭 2 人", "3号楼 208", "休学"]], "head": ["对象", "事项", "数值", "状态"], "kpi": ["画像访问 56", "页签 3", "异动 4"]}, {"name": "数据治理", "desc": "按学院筛选缺失字段并批量导出", "rows": [["计算机学院", "完整率 98%", "缺 2 人", "—"], ["经济管理学院", "完整率 95%", "缺 7 人", "—"], ["外国语学院", "完整率 92%", "缺 11 人", "—"]], "head": ["对象", "事项", "数值", "状态"], "kpi": ["治理学院 6", "补全 38", "导出 3 次"]}], "panelRows": [{"k": "学生规模", "v": "12,860"}, {"k": "本月办理", "v": "3,248"}, {"k": "预警处置", "v": "96%"}, {"k": "数据完整率", "v": "98.6%"}], "tagline": "一人一档，让每一名学生的成长被看见"};
+var C1 = '#1652f0', C2 = '#00b6d8';
+/* 汉堡菜单 */
+document.getElementById('burger').onclick = function(){document.getElementById('mmenu').classList.toggle('open')};
+Array.prototype.forEach.call(document.querySelectorAll('#mmenu a'),function(a){a.addEventListener('click',function(){document.getElementById('mmenu').classList.remove('open')})});
+/* 价值 / 痛点 */
+var vc = document.getElementById('valueCards');
+PAGE.values.forEach(function(v,i){vc.insertAdjacentHTML('beforeend','<div class="card"><b>0'+(i+1)+' '+v.t+'</b><p>'+v.d+'</p></div>')});
+var pc = document.getElementById('painCards');
+PAGE.pains.forEach(function(p){pc.insertAdjacentHTML('beforeend','<div class="card"><b>'+p.t+'</b><p>'+p.d+'</p></div>')});
+/* 能力 tabs（第一组） */
+function renderCap(tab){
+  var grid=document.getElementById('capGrid'); grid.innerHTML='';
+  PAGE.modules.forEach(function(m,i){
+    if(tab==='core' && i%2===1) return;
+    grid.insertAdjacentHTML('beforeend','<div class="cap"><i class="'+m.i+'"></i><b>'+m.n+'</b><p>'+m.d+'</p></div>');
+  });
+}
+Array.prototype.forEach.call(document.querySelectorAll('#capTabs button'),function(b){
+  b.onclick=function(){Array.prototype.forEach.call(document.querySelectorAll('#capTabs button'),function(x){x.classList.remove('on')});b.classList.add('on');renderCap(b.dataset.tab);};
+});
+renderCap('all');
+/* 场景手风琴（第二组交互） */
+var acc=document.getElementById('acc');
+PAGE.scenes.forEach(function(s,i){
+  var div=document.createElement('div'); div.className='acc-item'+(i===0?' open':'');
+  div.innerHTML='<div class="acc-head"><span>'+s.t+'</span><i class="fa fa-angle-down"></i></div><div class="acc-body"><p>'+s.d+'</p><div class="acc-steps">'+s.steps.map(function(x,j){return '<span>'+(j+1)+'. '+x+'</span>'}).join('')+'</div></div>';
+  div.querySelector('.acc-head').onclick=function(){var open=div.classList.contains('open');Array.prototype.forEach.call(document.querySelectorAll('.acc-item'),function(x){x.classList.remove('open')});if(!open)div.classList.add('open');};
+  acc.appendChild(div);
+});
+/* 演示动画 */
+var dIdx=0,dStep=0,dProgress=0,logs=[];
+function renderDemo(){
+  var s=PAGE.demo[dIdx];
+  document.getElementById('demoSteps').innerHTML=PAGE.demo.map(function(x,i){return '<button class="'+(i===dIdx?'on':'')+'" data-i="'+i+'">'+x.name+'</button>'}).join('');
+  Array.prototype.forEach.call(document.querySelectorAll('#demoSteps button'),function(b){b.onclick=function(){dIdx=+b.dataset.i;dStep=0;dProgress=0;pushLog('切换到场景：'+PAGE.demo[dIdx].name);renderDemo();}});
+  document.getElementById('demoKpis').innerHTML=s.kpi.map(function(k){var p=k.split(' ');return '<div class="demo-kpi"><span>'+p[0]+'</span><b>'+p.slice(1).join(' ')+'</b></div>'}).join('');
+  document.getElementById('demoHead').innerHTML='<tr>'+s.head.map(function(h){return '<th>'+h+'</th>'}).join('')+'</tr>';
+  document.getElementById('demoBody').innerHTML=s.rows.map(function(r){return '<tr>'+r.map(function(c){return '<td>'+c+'</td>'}).join('')+'</tr>'}).join('');
+  document.getElementById('demoBar').style.width=dProgress+'%';
+  document.getElementById('demoLog').innerHTML=logs.slice(0,2).join('<br>');
+}
+function pushLog(t){var d=new Date();logs.unshift('['+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)+'] '+t);if(logs.length>3)logs.pop();}
+setInterval(function(){
+  dProgress=Math.min(100,dProgress+20);
+  if(dProgress>=100){dProgress=0;dStep++;if(dStep>=3){dStep=0;dIdx=(dIdx+1)%PAGE.demo.length;pushLog('切换到场景：'+PAGE.demo[dIdx].name);}else{pushLog(PAGE.demo[dIdx].name+' 第'+(dStep+1)+'步完成');}}
+  document.getElementById('demoBar').style.width=dProgress+'%';document.getElementById('demoLog').innerHTML=logs.slice(0,2).join('<br>');
+},1100);
+renderDemo();
+/* 技术 / 路径 */
+document.getElementById('techList').innerHTML=PAGE.techs.map(function(t,i){return '<div class="titem"><em>0'+(i+1)+'</em><div><b>'+t.t+'</b><p>'+t.d+'</p></div></div>'}).join('');
+document.getElementById('tl').innerHTML=PAGE.paths.map(function(p,i){return '<div class="tl-item"><b>阶段'+(i+1)+' · '+p.t+'</b><p>'+p.d+'</p></div>'}).join('');
+/* 打字机 */
+var typing=document.getElementById('typingText'),ti=0,chars=PAGE.tagline;
+setInterval(function(){typing.textContent=chars.slice(0,ti%chars.length+1)+'…';ti++;},180);
+/* 申请体验 */
+var industries=[['互联网','372727959842328576'],['制造业','372727959846522880'],['金融','372727959846522881'],['教育','372727959850717184'],['医疗','372727959854911488'],['政府','372727959854911489'],['其他','372727959859105792']];
+var scales=[['1-50人','372727960236593152'],['51-200人','372727960240787456'],['201-500人','372727960240787457'],['500人以上','372727960244981760']];
+var fi=document.getElementById('fIndustry'),fs=document.getElementById('fScale');
+industries.forEach(function(o){fi.insertAdjacentHTML('beforeend','<option value="'+o[1]+'">'+o[0]+'</option>')});
+scales.forEach(function(o){fs.insertAdjacentHTML('beforeend','<option value="'+o[1]+'">'+o[0]+'</option>')});
+function openApply(){document.getElementById('applyMask').classList.add('open');document.getElementById('applyForm').style.display='block';document.getElementById('applySuccess').style.display='none';}
+Array.prototype.forEach.call(document.querySelectorAll('.js-apply'),function(b){b.addEventListener('click',function(e){e.preventDefault();openApply();})});
+document.getElementById('cancelApply').onclick=function(){document.getElementById('applyMask').classList.remove('open')};
+document.getElementById('doneApply').onclick=function(){document.getElementById('applyMask').classList.remove('open')};
+document.getElementById('submitApply').onclick=function(){
+  var name=document.getElementById('fName').value.trim(),mobile=document.getElementById('fMobile').value.trim(),company=document.getElementById('fCompany').value.trim(),scale=fs.value;
+  var ok=true;
+  document.getElementById('eName').textContent='';document.getElementById('eMobile').textContent='';document.getElementById('eCompany').textContent='';document.getElementById('eScale').textContent='';
+  if(!name){document.getElementById('eName').textContent='请输入姓名';ok=false;}
+  if(!/^1[3-9]\d{9}$/.test(mobile)){document.getElementById('eMobile').textContent='请输入正确的手机号';ok=false;}
+  if(company.length<2){document.getElementById('eCompany').textContent='请输入公司名称';ok=false;}
+  if(!scale){document.getElementById('eScale').textContent='请选择企业规模';ok=false;}
+  if(!ok)return;
+  var btn=this;btn.disabled=true;btn.textContent='提交中…';
+  fetch('http://sopia.cc/prod-api/api/lc/data-service/visitor_lc_sqsy_submit',{method:'POST',headers:{'Content-Type':'application/json','X-App-Id':'kxltki'},body:JSON.stringify({name:name,mobile:mobile,company:company,scale:scale,industry:fi.value,summary:'【应用：学生基础信息管理】'+document.getElementById('fSummary').value.trim()})})
+  .then(function(r){return r.json()}).then(function(j){
+    btn.disabled=false;btn.textContent='提交申请';
+    if(j&&j.code===200){document.getElementById('applyForm').style.display='none';document.getElementById('applySuccess').style.display='block';}
+    else{alert((j&&j.msg)||'提交失败，请稍后重试');}
+  }).catch(function(){btn.disabled=false;btn.textContent='提交申请';alert('网络异常，请稍后重试');});
+};
+/* 观看演示 */
+document.getElementById('watchDemo').onclick=function(){document.getElementById('demo').scrollIntoView({behavior:'smooth'});};
+/* hero 粒子 */
+(function(){
+  var c=document.getElementById('heroCanvas'),ctx=c.getContext('2d'),w,h,pts=[];
+  function size(){w=c.width=c.offsetWidth*2;h=c.height=c.offsetHeight*2;pts=[];for(var i=0;i<28;i++)pts.push({x:Math.random()*w,y:Math.random()*h,r:Math.random()*2+1,vx:(Math.random()-.5)*.5,vy:(Math.random()-.5)*.5});}
+  size();window.addEventListener('resize',size);
+  function draw(){ctx.clearRect(0,0,w,h);for(var i=0;i<pts.length;i++){var p=pts[i];p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fillStyle='rgba(22,82,240,.28)';ctx.fill();for(var j=i+1;j<pts.length;j++){var q=pts[j],dx=p.x-q.x,dy=p.y-q.y,d=Math.sqrt(dx*dx+dy*dy);if(d<180){ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.strokeStyle='rgba(22,82,240,'+(0.12*(1-d/180))+')';ctx.stroke();}}}requestAnimationFrame(draw);}
+  draw();
+})();
+</script>
+<script src="https://js.users.51.la/21236331.js"></script>
+</body>
+</html>
